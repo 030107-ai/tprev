@@ -1,0 +1,29 @@
+<div class="container mt-3">
+  <h1>Liste des parcs d'attraction</h1>
+
+  <ul class="list-group">
+    @for (park of parks(); track park.id) {
+      <li class="list-group-item d-flex align-items-center">
+        <img [src]="'/' + park.photo" width="50" height="60" class="me-2">
+
+        <span class="me-2">Id: {{ park.id }}</span>
+        <strong class="me-2">{{ park.name }}</strong>
+        <span class="badge bg-primary">
+          {{ park.nblikes }} <i class="bi bi-hand-thumbs-up-fill"></i>
+        </span>
+
+        <span class="ms-auto">
+          <button class="btn btn-info me-1" (click)="onInfos(park.id)">
+            <i class="bi bi-info-circle-fill"></i> Infos
+          </button>
+          <button class="btn btn-danger me-1" (click)="onLike(park)">
+            <i class="bi bi-heart-fill"></i> Likes
+          </button>
+          <button class="btn btn-secondary" (click)="onDelete(park.id)">
+            <i class="bi bi-trash"></i> Supprimer
+          </button>
+        </span>
+      </li>
+    }
+  </ul>
+</div>

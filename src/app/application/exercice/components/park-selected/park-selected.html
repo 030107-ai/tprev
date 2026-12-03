@@ -1,0 +1,16 @@
+@if (park(); as p) {
+  <div class="container mt-3">
+    <div class="card text-center">
+      <div class="card-header">
+        <h5 class="text-uppercase mb-0">{{ p.name }}</h5>
+      </div>
+      <ul class="card-body text-start mb-0">
+        <li>Date d'ouverture: {{ p.openingDate }}</li>
+        @if (p.hours) { <li>Horaire : {{ p.hours }}</li> }
+      </ul>
+      <div class="card-footer">
+        <a class="btn btn-primary" routerLink="/parks">Retour</a>
+      </div>
+    </div>
+  </div>
+}
